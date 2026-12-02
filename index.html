@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="چت‌بات هوشمند مبتنی بر OpenAI">
+  <title>نئون AI | دستیار هوشمند</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div><strong>NEON<span>AI</span></strong><small>دستیار هوشمند تو</small></div>
+      </div>
+      <button class="new-chat" id="newChat"><span>＋</span> گفتگوی جدید</button>
+      <div class="side-label">گفتگوها</div>
+      <div class="history" id="history"><div class="empty-history">هنوز گفتگویی نداری</div></div>
+      <div class="sidebar-bottom">
+        <button class="side-action" id="settingsOpen"><span>⚙</span> تنظیمات و API</button>
+        <div class="profile"><div class="avatar">N</div><div><b>Neon AI</b><small>نسخه وب</small></div><span class="status-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="باز کردن منو">☰</button>
+        <div class="model-pill"><span class="pulse"></span> <span id="modelName">OpenAI · gpt-4.1-mini</span></div>
+        <button class="settings-button" id="settingsTop">تنظیمات <span>⚙</span></button>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="orb"><div class="orb-core">✦</div></div>
+          <div class="eyebrow"><span></span> دستیار هوشمند نسل جدید</div>
+          <h1>سلام! من <em>نئون</em> هستم.</h1>
+          <p>هر چیزی توی ذهنته بپرس؛ از ایده‌پردازی و برنامه‌نویسی تا یادگیری و حل مسئله.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="برای یادگیری برنامه‌نویسی از صفر یک نقشه راه طراحی کن."><span>⌘</span><b>یادگیری برنامه‌نویسی</b><small>یک نقشه راه شخصی بساز</small></button>
+            <button class="suggestion" data-prompt="چند ایده خلاقانه برای راه‌اندازی یک کسب‌وکار آنلاین پیشنهاد بده."><span>✧</span><b>ایده‌پردازی</b><small>ایده‌های تازه پیدا کن</small></button>
+            <button class="suggestion" data-prompt="مفهوم هوش مصنوعی مولد را ساده و با مثال توضیح بده."><span>◈</span><b>یادگیری یک موضوع</b><small>پیچیده‌ها را ساده کن</small></button>
+            <button class="suggestion" data-prompt="یک برنامه هفتگی برای افزایش تمرکز و مدیریت زمان پیشنهاد بده."><span>◷</span><b>برنامه‌ریزی</b><small>روزت را بهتر مدیریت کن</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="composer">
+          <textarea id="prompt" rows="1" placeholder="پیامت رو اینجا بنویس..." aria-label="متن پیام"></textarea>
+          <div class="composer-tools">
+            <div class="hint">Enter برای ارسال · Shift + Enter برای خط جدید</div>
+            <button id="send" class="send-button" aria-label="ارسال پیام"><span>➤</span></button>
+          </div>
+        </div>
+        <div class="disclaimer">نئون ممکن است اشتباه کند؛ پاسخ‌های مهم را بررسی کن.</div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="settingsClose" aria-label="بستن">×</button>
+      <div class="modal-icon">⚙</div>
+      <h2 id="modalTitle">تنظیمات اتصال</h2>
+      <p class="modal-intro">برای استفاده از چت‌بات، کلید API خودت را وارد کن.</p>
+      <label for="apiKey">OpenAI API Key</label>
+      <div class="key-field"><input id="apiKey" type="password" placeholder="sk-..." autocomplete="off"><button id="toggleKey" type="button">نمایش</button></div>
+      <label for="model">مدل</label>
+      <select id="model">
+        <option value="gpt-4.1-mini">gpt-4.1-mini · سریع و اقتصادی</option>
+        <option value="gpt-4.1">gpt-4.1 · قدرتمند</option>
+        <option value="gpt-4o-mini">gpt-4o-mini · اقتصادی</option>
+      </select>
+      <div class="security-note"><b>مهم درباره امنیت</b><br>این سایت بک‌اند ندارد. کلید در حافظه همین مرورگر نگهداری می‌شود و برای ارسال درخواست به OpenAI استفاده می‌شود. آن را در کامپیوتر عمومی وارد نکن و هرگز در GitHub منتشر نکن.</div>
+      <button class="save-settings" id="saveSettings">ذخیره تنظیمات</button>
+      <p class="api-link">برای ساخت کلید: <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI API Keys ↗</a></p>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
